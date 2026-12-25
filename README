@@ -1,0 +1,9 @@
+cmake -B build
+cmake --build build
+./build/main
+
+## Acknowledgements
+
+This benchmark contains code adapted from the
+[Godot Engine](https://github.com/godotengine/godot),
+distributed under the MIT licence.
