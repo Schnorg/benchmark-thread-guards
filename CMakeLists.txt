@@ -10,6 +10,7 @@ add_executable(main
     main.cpp
     node.cpp
     thread_safe.cpp
+    error_macros.cpp
 )
 
 target_link_libraries(main PRIVATE Threads::Threads)
