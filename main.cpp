@@ -140,22 +140,14 @@ void _inline_thread_start_no_guard_version(int thread_number) {
 
     auto start = steady_clock::now();
     for (int i = 0; i < (NUM_ITERATIONS/8); ++i) {
-        asm volatile("" : : "r"(node->inline_get_x_no_guard()), "r"(node) : "memory");
-        asm volatile("" : : "r"(node->inline_get_x_no_guard()), "r"(node) : "memory");
-        asm volatile("" : : "r"(node->inline_get_x_no_guard()), "r"(node) : "memory");
-        asm volatile("" : : "r"(node->inline_get_x_no_guard()), "r"(node) : "memory");
-        asm volatile("" : : "r"(node->inline_get_x_no_guard()), "r"(node) : "memory");
-        asm volatile("" : : "r"(node->inline_get_x_no_guard()), "r"(node) : "memory");
-        asm volatile("" : : "r"(node->inline_get_x_no_guard()), "r"(node) : "memory");
-        asm volatile("" : : "r"(node->inline_get_x_no_guard()), "r"(node) : "memory");
-       /*int test = node->inline_get_x_no_guard();  
+        int test = node->inline_get_x_no_guard();  
         test += node->inline_get_x_no_guard();                
         test += node->inline_get_x_no_guard();                
         test += node->inline_get_x_no_guard();                
         test += node->inline_get_x_no_guard();                
         test += node->inline_get_x_no_guard();                
         test += node->inline_get_x_no_guard();                
-        test += node->inline_get_x_no_guard(); */      
+        test += node->inline_get_x_no_guard();     
     }
     total_time.fetch_add(static_cast<nanoseconds>(steady_clock::now() - start).count());
 }
