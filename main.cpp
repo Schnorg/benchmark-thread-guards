@@ -6,7 +6,7 @@
 #include "thread_safe.h"
 #include "node.h"
 
-constexpr std::int64_t NUM_ITERATIONS = 80000;
+constexpr std::int64_t NUM_ITERATIONS = 800000;
 std::atomic<std::int64_t> total_time;
 
 void _thread_start(int thread_number) {
@@ -174,6 +174,10 @@ void test(std::string test_name, void (*func)(int), bool do_mt = true) {
 }
 
 int main() {
+    std::cout << "These tests are testing the potential performance of Godot thread guards, thread local storage vs std::thread::id, and inline-ability at the same time.\n";
+    std::cout << "You can play around to test them separately (as I have), or to check for bugs in my code or assumptions (likely).\n";
+    std::cout << "Ultimately we are concerned about inlinability and then optimization for Godot, so the compiler pulling tlv_get_addr() outside the loop and then simplifying the loop is precisely what we want to see.\n";
+
     test("getter no guards", _thread_start_no_guard_version);    
     test("inline getter no guards", _inline_thread_start_no_guard_version);    
     test("getter with thread local guards", _thread_start);

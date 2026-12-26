@@ -5,7 +5,7 @@
 #define unlikely(x) __builtin_expect(!!(x), 0)
 #define FUNCTION_STR __FUNCTION__
 
-void _err_print_error(const char *p_function, const char *p_file, int p_line, const char *p_error, const char *p_message);
+[[gnu::noinline]] void _err_print_error(const char *p_function, const char *p_file, int p_line, const char *p_error, const char *p_message);
 
 /**
  * Ensures `m_cond` is false.
